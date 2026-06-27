@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)file:///D:/Downloads/Downloads/register.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <style>
+        /* ── Reset ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ── Page background ── */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            padding: 40px 20px;
+        }
+
+        /* ── Main card ── */
+        .container {
+            background-color: #ffffff;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ── Page heading ── */
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 26px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* ── Fieldset sections ── */
+        fieldset {
+            border: 1px solid #d0d7de;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1a73e8;
+            padding: 0 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── Each field row ── */
+        .field {
+            margin-bottom: 15px;
+        }
+
+        .field:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ── Labels ── */
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 5px;
+        }
+
+        /* ── Required star ── */
+        .required {
+            color: red;
+            margin-left: 2px;
+        }
+
+        /* ── All text inputs, select, textarea ── */
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        input[type="url"],
+        input[type="file"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 9px 12px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #1a73e8;
+        }
+
+        /* ── Disabled / Readonly field ── */
+        input:disabled,
+        input[readonly] {
+            background-color: #f5f5f5;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        /* ── Radio and Checkbox groups ── */
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* ── Hint text below fields ── */
+        .hint {
+            font-size: 11px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* ── Buttons ── */
+        .btn-row {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        button[type="submit"] {
+            flex: 1;
+            padding: 11px;
+            background-color: #1a73e8;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #1558b0;
+        }
+
+        button[type="reset"] {
+            flex: 1;
+            padding: 11px;
+            background-color: #fff;
+            color: #555;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Create Your Account</h1>
+        <p class="subtitle">Fill in the details below to register.</p>
+
+        <!--
+            action   = URL where form data is sent (server endpoint)
+            method   = "post" hides data in body (safe for passwords)
+            enctype  = "multipart/form-data" required when uploading files
+        -->
+        <form action="file:///D:/api/v1/register" method="post" enctype="multipart/form-data">
+
+
+            <!-- ══ SECTION 1: Personal Details ══ -->
+            <fieldset>
+                <legend>Personal Details</legend>
+
+                <!-- Username -->
+                <!-- id="username"   → JavaScript reads with document.getElementById("username") -->
+                <!-- name="username" → Server reads with req.body.username -->
+                <div class="field">
+                    <label for="username">Username <span class="required">*</span></label>
+                    <input type="text" id="username" name="username" placeholder="e.g. john_doe" required="">
+                    <p class="hint">JS uses id | Server uses name</p>
+                </div>
+
+                <!-- Password -->
+                <!-- type="password" hides what the user types -->
+                <div class="field">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" placeholder="Min 8 characters" required="">
+                </div>
+
+                <!-- Email -->
+                <!-- type="email" auto-validates email format -->
+                <div class="field">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="name@example.com" required="">
+                </div>
+
+                <!-- Phone -->
+                <!-- type="number" only allows digits -->
+                <div class="field">
+                    <label for="phone">Phone Number</label>
+                    <input type="number" id="phone" name="phone" placeholder="10-digit mobile number">
+                </div>
+
+                <!-- Gender -->
+                <!-- type="radio" → only ONE can be selected at a time (same name="gender") -->
+                <div class="field">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="male"> Male</label>
+                        <label><input type="radio" name="gender" value="female"> Female</label>
+                        <label><input type="radio" name="gender" value="other"> Other</label>
+                    </div>
+                    <p class="hint">Radio → only one option can be selected</p>
+                </div>
+
+                <!-- Date of Birth -->
+                <div class="field">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob">
+                </div>
+
+            </fieldset>
+
+
+            <!-- ══ SECTION 2: Location ══ -->
+            <fieldset>
+                <legend>Location</legend>
+
+                <!-- Location (disabled + readonly) -->
+                <!--
+                    disabled  = user cannot edit + data NOT sent to server
+                    readonly  = user cannot edit + data IS sent to server
+                    value="Hyderabad" sets the default text
+                -->
+                <div class="field">
+                    <label for="location">City</label>
+                    <input type="text" id="location" name="location" value="Hyderabad" readonly="">
+                    <p class="hint">readonly → cannot edit, but IS sent to server</p>
+                </div>
+
+                <!-- Country -->
+                <!-- Default select = only one option can be chosen -->
+                <!-- value="" in option → short code sent to server instead of full name -->
+                <div class="field">
+                    <label for="country">Country</label>
+                    <select id="country" name="country">
+                        <option value="">-- Select Country --</option>
+                        <option value="india">India</option>
+                        <option value="usa">United States</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="aus">Australia</option>
+                    </select>
+                    <p class="hint">Default select → only one option at a time</p>
+                </div>
+
+            </fieldset>
+
+
+            <!-- ══ SECTION 3: Skills & Interests ══ -->
+            <fieldset>
+                <legend>Skills &amp; Interests</legend>
+
+                <!-- Skill Set (multiple select) -->
+                <!-- multiple attribute → allows selecting more than one option -->
+                <div class="field">
+                    <label for="skills">Skill Set</label>
+                    <select id="skills" name="skills" multiple="" size="5">
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="js">JavaScript</option>
+                        <option value="react">ReactJS</option>
+                        <option value="node">Node.js</option>
+                    </select>
+                    <p class="hint">Hold Ctrl (Windows) / Cmd (Mac) to select multiple</p>
+                </div>
+
+                <!-- Hobbies (checkboxes) -->
+                <!-- type="checkbox" → multiple can be selected (unlike radio) -->
+                <div class="field">
+                    <label>Hobbies</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="hobbies" value="reading"> Reading</label>
+                        <label><input type="checkbox" name="hobbies" value="gaming"> Gaming</label>
+                        <label><input type="checkbox" name="hobbies" value="cooking"> Cooking</label>
+                        <label><input type="checkbox" name="hobbies" value="travel"> Travelling</label>
+                    </div>
+                    <p class="hint">Checkbox → multiple options can be selected</p>
+                </div>
+
+                <!-- Comments (textarea) -->
+                <!-- rows="3" sets the visible height of the text area -->
+                <div class="field">
+                    <label for="comments">Comments</label>
+                    <textarea id="comments" name="comments" rows="3" placeholder="Tell us about yourself..."></textarea>
+                </div>
+
+            </fieldset>
+
+
+            <!-- ══ SECTION 4: Uploads & Links ══ -->
+            <fieldset>
+                <legend>Uploads &amp; Links</legend>
+
+                <!-- Upload Resume -->
+                <!-- type="file" opens file picker dialog -->
+                <!-- enctype="multipart/form-data" on <form> is required for file uploads -->
+                <div class="field">
+                    <label for="resume">Upload Resume</label>
+                    <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+                    <p class="hint">Accepted: PDF, DOC, DOCX</p>
+                </div>
+
+                <!-- Upload Photo -->
+                <div class="field">
+                    <label for="photo">Upload Photo</label>
+                    <input type="file" id="photo" name="photo" accept="image/*">
+                    <p class="hint">Accepted: JPG, PNG, etc.</p>
+                </div>
+
+                <!-- Hosting Link -->
+                <!-- type="url" auto-validates URL format (must start with http/https) -->
+                <div class="field">
+                    <label for="hosting">Portfolio / Hosting Link</label>
+                    <input type="url" id="hosting" name="hosting" placeholder="https://yoursite.com">
+                </div>
+
+            </fieldset>
+
+
+            <!-- ══ Buttons ══ -->
+            <!--
+                type="submit" → sends ALL form data to the server (action URL)
+                type="reset"  → clears all fields back to default values
+            -->
+            <div class="btn-row">
+                <button type="submit">Register</button>
+                <button type="reset">Reset</button>
+            </div>
+
+
+        </form>
+    </div>
+
+
+
+
+</body></html>
